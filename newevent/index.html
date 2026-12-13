@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Event Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>College Event Management System</header>
+
+    <div class="container">
+
+        <div id="loginSelection" class="card">
+            <h2>Select Login</h2>
+            <button onclick="showAdminLogin()">Admin Login</button>
+            <button onclick="showFacultyLogin()">Faculty Login</button>
+            <button onclick="showStudentLogin()">View Events</button>
+        </div>
+
+        <div id="adminLogin" class="card hidden">
+            <h2>Admin Login</h2>
+            <input type="text" id="adminUser" placeholder="Admin Username">
+            <input type="password" id="adminPass" placeholder="Admin Password">
+            <button onclick="adminLogin()">Login</button>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+        <div id="adminPanel" class="card hidden">
+            <h2>Create Faculty Account</h2>
+            <input type="text" id="newFacultyUser" placeholder="Faculty Username">
+            <input type="password" id="newFacultyPass" placeholder="Faculty Password">
+            <button onclick="createFaculty()">Create Faculty</button>
+            <button onclick="logout()">Logout</button>
+            <h3>Existing Faculties</h3>
+            <ul id="facultyList"></ul>
+        </div>
+
+        <div id="facultyLogin" class="card hidden">
+            <h2>Faculty Login</h2>
+            <input type="text" id="facultyUser" placeholder="Username">
+            <input type="password" id="facultyPass" placeholder="Password">
+            <button onclick="facultyLogin()">Login</button>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+        <div id="studentLogin" class="card hidden">
+            <h2>View Events</h2>
+            <input type="text" id="studentName" placeholder="Full Name">
+            <input type="text" id="studentRoll" placeholder="Roll Number">
+            <button onclick="studentLogin()">Continue</button>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+        <div id="facultyPanel" class="card hidden">
+            <div class="dashboard-header">
+                <h2>Faculty Dashboard</h2>
+                <button onclick="logout()">Logout</button>
+            </div>
+
+            <h3>Create / Edit Event</h3>
+            <input type="hidden" id="editEventIndex" value="-1">
+            <input type="text" id="eventTitle" placeholder="Event Title">
+            <input type="date" id="eventDate">
+            <input type="text" id="eventImageUrl" placeholder="Event Image URL (optional)">
+            <textarea id="eventDesc" placeholder="Event Description"></textarea>
+
+            <div class="button-group">
+                <button onclick="saveEvent()">Save Event</button>
+                <button onclick="clearEventForm()" class="secondary">Clear</button>
+            </div>
+
+            <h3>All Events</h3>
+            <div id="facultyEvents"></div>
+
+            <h3>Participants (Selected Event)</h3>
+            <div id="participantsPanel">
+                <div id="participantsInfo">Select an event to view participants</div>
+                <div id="participantsList"></div>
+            </div>
+        </div>
+
+        <div id="studentPanel" class="card hidden">
+            <div class="dashboard-header">
+                <h2>Events Dashboard</h2>
+                <button onclick="logout()">Logout</button>
+            </div>
+
+            <strong id="studentGreeting"></strong>
+
+            <h3>Available Events</h3>
+            <div id="studentEvents"></div>
+        </div>
+
+    </div>
+
+    <div id="participationForm" class="card hidden">
+        <h2>Event Participation Form</h2>
+        <input type="text" id="p_name" placeholder="Full Name">
+        <input type="text" id="p_roll" placeholder="Roll Number">
+        <input type="text" id="p_div" placeholder="Division">
+        <input type="text" id="p_branch" placeholder="Branch">
+        <input type="text" id="p_mobile" placeholder="Mobile Number">
+
+        <div class="button-group">
+            <button onclick="submitParticipation()">Submit</button>
+            <button onclick="closeParticipationForm()" class="secondary">Cancel</button>
+        </div>
+
+        <input type="hidden" id="p_eventIndex">
+    </div>
+
+    <canvas id="certCanvas" width="1200" height="850"></canvas>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
